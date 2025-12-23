@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3 Button UI - Neon Futuristic</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at center, #0f0f1a 0%, #000000 100%);
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: #e0e0e0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Animated background grid */
+    .grid {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-image: linear-gradient(#222 1px, transparent 1px),
+                        linear-gradient(90deg, #222 1px, transparent 1px);
+      background-size: 40px 40px;
+      animation: moveGrid 20s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes moveGrid {
+      from { background-position: 0 0; }
+      to { background-position: 40px 40px; }
+    }
+
+    /* Glassy neon container */
+    .container {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 50px;
+      border-radius: 20px;
+      border: 1px solid rgba(0, 255, 255, 0.3);
+      box-shadow: 0 0 40px rgba(0, 255, 255, 0.4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 25px;
+      width: 360px;
+      z-index: 10;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      margin: 0;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: #00ffff;
+      text-transform: uppercase;
+      text-shadow: 0 0 10px #00ffff;
+    }
+
+    .main-btn {
+      width: 100%;
+      padding: 16px;
+      font-size: 15px;
+      font-weight: 600;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+    }
+
+    #btn1 {
+      background: linear-gradient(135deg, #00ffff 0%, #0088ff 100%);
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.6);
+    }
+
+    #btn3 {
+      background: linear-gradient(135deg, #ff00ff 0%, #8800ff 100%);
+      box-shadow: 0 0 20px rgba(255, 0, 255, 0.6);
+    }
+
+    .main-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px rgba(255, 255, 255, 0.8);
+    }
+
+    .main-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Hidden corner button */
+    #btn2 {
+      position: fixed;
+      bottom: 15px;
+      right: 15px;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s;
+      z-index: 100;
+    }
+
+    #btn2:hover {
+      color: #ff00ff;
+      background: rgba(255, 255, 255, 0.2);
+      box-shadow: 0 0 15px rgba(255, 0, 255, 0.6);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="grid"></div>
+
+  <div class="container">
+    <h1>RGC hub</h1>
+    <button id="btn1" class="main-btn">Print lag</button>
+    <button id="btn3" class="main-btn">Quick tab method (70 tabs)</button>
+  </div>
+
+  <button id="btn2">free premium art neyton leak</button>
+
+  <script>
+    document.getElementById("btn1").onclick = () => {
+      window.print();
+    };
+
+    document.getElementById("btn3").onclick = () => {
+      for (let i = 0; i < 70; i++) {
+        window.open("https://classroom.google.com/", "_blank");
+      }
+    };
+
+    document.getElementById("btn2").onclick = () => {
+      let popups = [];
+      const SPEED = 200; 
+      const W = 300, H = 200;
+
+      for (let i = 0; i < 500; i++) {
+        let popup = window.open("", "popup" + i, `width=${W},height=${H},resizable=no`);
+        if (popup) {
+          popup.document.write("<h2 style='text-align:center; font-family: sans-serif;'>premium art neyton leak</h2>");
+          let x = Math.floor(Math.random() * (screen.availWidth - W));
+          let y = Math.floor(Math.random() * (screen.availHeight - H));
+          let dx = Math.random() < 0.5 ? SPEED : -SPEED;
+          let dy = Math.random() < 0.5 ? SPEED : -SPEED;
+          popups.push({ popup, x, y, dx, dy });
+        }
+      }
+
+      setInterval(() => {
+        popups.forEach(obj => {
+          try {
+            obj.popup.moveTo(obj.x, obj.y);
+            obj.popup.resizeTo(W, H);
+            obj.x += obj.dx;
+            obj.y += obj.dy;
+            if (obj.x + W >= screen.availWidth || obj.x <= 0) obj.dx = -obj.dx;
+            if (obj.y + H >= screen.availHeight || obj.y <= 0) obj.dy = -obj.dy;
+          } catch (e) {
+            obj.dx = 0;
+            obj.dy = 0;
+          }
+        });
+      }, 5);
+    };
+  </script>
+
+</body>
+</html>
+
+
