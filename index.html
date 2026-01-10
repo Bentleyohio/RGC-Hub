@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>3 Button UI - Neon Futuristic</title>
+  <title>RGC Hub - Neon OS Panel</title>
+
   <style>
     body {
       margin: 0;
@@ -12,149 +12,274 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      background: radial-gradient(circle at center, #0f0f1a 0%, #000000 100%);
+      background: radial-gradient(circle at center, #050510 0%, #000000 100%);
       font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       color: #e0e0e0;
       overflow: hidden;
       position: relative;
     }
 
-    /* Animated background grid */
     .grid {
       position: absolute;
-      width: 100%;
-      height: 100%;
-      background-image: linear-gradient(#222 1px, transparent 1px),
-                        linear-gradient(90deg, #222 1px, transparent 1px);
-      background-size: 40px 40px;
-      animation: moveGrid 20s linear infinite;
+      inset: 0;
+      background-image:
+        linear-gradient(#1a1a1a 1px, transparent 1px),
+        linear-gradient(90deg, #1a1a1a 1px, transparent 1px);
+      background-size: 50px 50px;
+      opacity: 0.25;
+      animation: gridMove 25s linear infinite;
       z-index: 0;
     }
 
-    @keyframes moveGrid {
+    @keyframes gridMove {
       from { background-position: 0 0; }
-      to { background-position: 40px 40px; }
+      to { background-position: 50px 50px; }
     }
 
-    /* Glassy neon container */
-    .container {
-      background: rgba(255, 255, 255, 0.05);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      padding: 50px;
-      border-radius: 20px;
-      border: 1px solid rgba(0, 255, 255, 0.3);
-      box-shadow: 0 0 40px rgba(0, 255, 255, 0.4);
+    .panel {
+      width: 420px;
+      padding: 45px 40px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border: 1px solid rgba(0, 255, 255, 0.25);
+      box-shadow:
+        0 0 40px rgba(0, 255, 255, 0.25),
+        inset 0 0 20px rgba(255, 255, 255, 0.05);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 25px;
-      width: 360px;
+      gap: 28px;
       z-index: 10;
     }
 
-    h1 {
-      font-size: 1.6rem;
-      margin: 0;
-      font-weight: 700;
-      letter-spacing: 3px;
-      color: #00ffff;
+    .title {
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: 4px;
       text-transform: uppercase;
-      text-shadow: 0 0 10px #00ffff;
+      color: #00faff;
+      text-shadow: 0 0 15px #00faff;
+      margin-bottom: 10px;
     }
 
-    .main-btn {
+    .btn {
       width: 100%;
-      padding: 16px;
-      font-size: 15px;
-      font-weight: 600;
+      padding: 18px;
       border: none;
-      border-radius: 12px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 600;
       cursor: pointer;
-      transition: all 0.25s ease;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      color: #fff;
+      transition: 0.25s ease;
+      color: white;
+      letter-spacing: 0.5px;
+      box-shadow: 0 0 18px rgba(255, 255, 255, 0.15);
     }
 
-    #btn1 {
-      background: linear-gradient(135deg, #00ffff 0%, #0088ff 100%);
-      box-shadow: 0 0 20px rgba(0, 255, 255, 0.6);
-    }
+    #btn1 { background: linear-gradient(135deg, #00eaff, #0077ff); }
+    #btn3 { background: linear-gradient(135deg, #ff00ff, #8a00ff); }
+    #btn4 { background: linear-gradient(135deg, #00ff99, #00bb66); }
+    #btn5 { background: linear-gradient(135deg, #ffaa00, #ff5500); }
 
-    #btn3 {
-      background: linear-gradient(135deg, #ff00ff 0%, #8800ff 100%);
-      box-shadow: 0 0 20px rgba(255, 0, 255, 0.6);
-    }
+    .btn:hover { transform: scale(1.06); }
+    .btn:active { transform: scale(0.97); }
 
-    .main-btn:hover {
-      transform: scale(1.05);
-      box-shadow: 0 0 30px rgba(255, 255, 255, 0.8);
-    }
-
-    .main-btn:active {
-      transform: scale(0.98);
-    }
-
-    /* Hidden corner button */
     #btn2 {
       position: fixed;
-      bottom: 15px;
-      right: 15px;
-      padding: 10px 14px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: rgba(255, 255, 255, 0.6);
+      bottom: 18px;
+      right: 18px;
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
       font-size: 11px;
-      border-radius: 8px;
+      color: rgba(255, 255, 255, 0.7);
       cursor: pointer;
-      transition: all 0.3s;
+      transition: 0.3s;
       z-index: 100;
     }
 
     #btn2:hover {
       color: #ff00ff;
-      background: rgba(255, 255, 255, 0.2);
-      box-shadow: 0 0 15px rgba(255, 0, 255, 0.6);
+      background: rgba(255, 255, 255, 0.18);
     }
+
+    /* PASSWORD MODAL */
+    .modal-bg, .success-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 200;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal, .success-box {
+      width: 350px;
+      padding: 30px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(0, 255, 255, 0.3);
+      box-shadow: 0 0 35px rgba(0, 255, 255, 0.4);
+      text-align: center;
+      animation: popIn 0.25s ease;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+    .modal input {
+      width: 90%;
+      padding: 12px;
+      margin-top: 15px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      font-size: 15px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.15);
+      color: white;
+    }
+
+    .modal-btn {
+      margin-top: 20px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      color: white;
+      transition: 0.25s;
+    }
+
+    #enterPw { background: linear-gradient(135deg, #00ffaa, #00bb88); }
+    #cancelPw { background: linear-gradient(135deg, #ff4444, #aa0000); margin-left: 10px; }
+
+    .modal-btn:hover { transform: scale(1.07); }
   </style>
 </head>
+
 <body>
 
   <div class="grid"></div>
 
-  <div class="container">
-    <h1>RGC hub</h1>
-    <button id="btn1" class="main-btn">Print lag</button>
-    <button id="btn3" class="main-btn">Quick tab method (70 tabs)</button>
+  <div class="panel">
+    <div class="title">RGC HUB</div>
+
+    <button id="btn1" class="btn">Print lag</button>
+    <button id="btn3" class="btn">Quick tab method (70 tabs)</button>
+    <button id="btn4" class="btn">History Flood (20 tabs)</button>
+    <button id="btn5" class="btn">premium art neyton (🔒)</button>
   </div>
 
   <button id="btn2">free premium art neyton leak</button>
 
+  <!-- PASSWORD MODAL -->
+  <div class="modal-bg" id="modalBg">
+    <div class="modal">
+      <h2 style="color:#00faff;">Enter Password</h2>
+      <input type="password" id="pwInput" placeholder="Password">
+      <div style="margin-top:20px;">
+        <button class="modal-btn" id="enterPw">Enter</button>
+        <button class="modal-btn" id="cancelPw">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS MESSAGE -->
+  <div class="success-bg" id="successBg">
+    <div class="success-box">
+      <h2 id="successMsg" style="color:#00ffcc; text-shadow:0 0 10px #00ffaa;">
+        Correct — redirecting in 3…
+      </h2>
+    </div>
+  </div>
+
   <script>
-    document.getElementById("btn1").onclick = () => {
-      window.print();
-    };
+    document.getElementById("btn1").onclick = () => window.print();
 
     document.getElementById("btn3").onclick = () => {
-      for (let i = 0; i < 70; i++) {
-        window.open("https://classroom.google.com/", "_blank");
+      for (let i = 0; i < 70; i++) window.open("https://classroom.google.com/", "_blank");
+    };
+
+    document.getElementById("btn4").onclick = () => {
+      const queries = [
+        "how to grow tomatoes","history of paper","why do cats purr",
+        "best hiking trails","how engines work","random trivia facts",
+        "how rainbows form","what is quantum foam","how to bake bread",
+        "why is the sky blue","famous painters","how planes fly",
+        "deep sea creatures","gay porn","how magnets work",
+        "space telescope images","volcano facts","how to knit",
+        "what is a nebula","how computers work"
+      ];
+
+      for (let i = 0; i < 20; i++) {
+        const q = queries[Math.floor(Math.random() * queries.length)];
+        window.open("https://www.google.com/search?q=" + encodeURIComponent(q), "_blank");
       }
     };
 
+    /* OPEN PASSWORD MODAL */
+    document.getElementById("btn5").onclick = () => {
+      document.getElementById("modalBg").style.display = "flex";
+      document.getElementById("pwInput").value = "";
+    };
+
+    /* CANCEL BUTTON */
+    document.getElementById("cancelPw").onclick = () => {
+      document.getElementById("modalBg").style.display = "none";
+    };
+
+    /* ENTER BUTTON */
+    document.getElementById("enterPw").onclick = () => {
+      const encoded = "YWdhcnRoYQ==";  
+      const real = atob(encoded);
+      const pw = document.getElementById("pwInput").value;
+
+      if (pw === real) {
+        document.getElementById("modalBg").style.display = "none";
+        document.getElementById("successBg").style.display = "flex";
+
+        let count = 3;
+        const msg = document.getElementById("successMsg");
+
+        const timer = setInterval(() => {
+          msg.innerHTML = `Correct — redirecting in ${count}…`;
+          count--;
+
+          if (count < 0) {
+            clearInterval(timer);
+            window.open(
+              "https://docs.google.com/presentation/d/1SvOZdRUzXrFrX7Q7LtmI2AohJDluiIAmQgQn3BFVjTI/edit?slide=id.g3b6046c0d05_0_1&pli=1#slide=id.g3b6046c0d05_0_1",
+              "_blank"
+            );
+            document.getElementById("successBg").style.display = "none";
+          }
+        }, 1000);
+
+      } else {
+        alert("Incorrect password");
+      }
+    };
+
+    /* CHAOS POPUPS */
     document.getElementById("btn2").onclick = () => {
       let popups = [];
-      const SPEED = 200; 
+      const SPEED = 200;
       const W = 300, H = 200;
 
       for (let i = 0; i < 500; i++) {
         let popup = window.open("", "popup" + i, `width=${W},height=${H},resizable=no`);
         if (popup) {
-          popup.document.write("<h2 style='text-align:center; font-family: sans-serif;'>premium art neyton leak</h2>");
-          let x = Math.floor(Math.random() * (screen.availWidth - W));
-          let y = Math.floor(Math.random() * (screen.availHeight - H));
+          popup.document.write("<h2 style='text-align:center;'>premium art neyton leak</h2>");
+          let x = Math.random() * (screen.availWidth - W);
+          let y = Math.random() * (screen.availHeight - H);
           let dx = Math.random() < 0.5 ? SPEED : -SPEED;
           let dy = Math.random() < 0.5 ? SPEED : -SPEED;
           popups.push({ popup, x, y, dx, dy });
@@ -168,12 +293,11 @@
             obj.popup.resizeTo(W, H);
             obj.x += obj.dx;
             obj.y += obj.dy;
-            if (obj.x + W >= screen.availWidth || obj.x <= 0) obj.dx = -obj.dx;
-            if (obj.y + H >= screen.availHeight || obj.y <= 0) obj.dy = -obj.dy;
-          } catch (e) {
-            obj.dx = 0;
-            obj.dy = 0;
-          }
+
+            if (obj.x + W >= screen.availWidth || obj.x <= 0) obj.dx *= -1;
+            if (obj.y + H >= screen.availHeight || obj.y <= 0) obj.dy *= -1;
+
+          } catch (e) {}
         });
       }, 5);
     };
